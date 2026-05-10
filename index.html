@@ -1,0 +1,993 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="description" content="Soleyn Ventures - Luxury Beauty & Cosmetics Ecommerce Kenya. Premium skincare, makeup, haircare. M-Pesa, same-day delivery Nairobi.">
+  <meta name="keywords" content="luxury beauty Kenya, Soleyn Ventures, premium cosmetics, M-Pesa, skincare Nairobi">
+  <title>Soleyn Ventures | Luxury Beauty Ecommerce Kenya</title>
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <!-- Font Awesome 6 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <!-- Swiper JS -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+  <!-- AOS -->
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --ivory: #fefaf5;
+      --warm-white: #fffaf7;
+      --champagne: #d4af7a;
+      --champagne-light: #e8d5b5;
+      --nude: #f2ebe5;
+      --blush: #f0dfe0;
+      --taupe: #8b7d6b;
+      --charcoal: #2c2c2c;
+      --mocha: #6b4e3a;
+      --rose-gold: #e8b4b8;
+      --soft-black: #1a1a1a;
+      --shadow-sm: 0 2px 8px rgba(0,0,0,0.02);
+      --shadow-md: 0 12px 28px rgba(0,0,0,0.06);
+      --shadow-lg: 0 20px 40px rgba(0,0,0,0.08);
+      --transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: var(--ivory);
+      color: var(--soft-black);
+      line-height: 1.5;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4, .serif, .logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+    }
+
+    .container {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 0 32px;
+    }
+
+    /* Premium Navbar */
+    .navbar {
+      background: rgba(255, 250, 245, 0.96);
+      backdrop-filter: blur(12px);
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      border-bottom: 1px solid rgba(212, 175, 122, 0.2);
+      transition: var(--transition);
+    }
+
+    .logo {
+      font-size: 1.9rem;
+      font-weight: 700;
+      background: linear-gradient(135deg, #2c2c2c 0%, var(--champagne) 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      cursor: pointer;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2.5rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--charcoal);
+      font-weight: 500;
+      font-size: 0.9rem;
+      transition: var(--transition);
+      cursor: pointer;
+    }
+
+    .nav-links a:hover {
+      color: var(--champagne);
+    }
+
+    .nav-icons {
+      display: flex;
+      gap: 1.5rem;
+    }
+
+    .nav-icons i {
+      font-size: 1.2rem;
+      cursor: pointer;
+      transition: var(--transition);
+      color: var(--charcoal);
+    }
+
+    .nav-icons i:hover {
+      color: var(--champagne);
+      transform: translateY(-2px);
+    }
+
+    /* Cart Badge */
+    .cart-badge {
+      position: relative;
+    }
+    .cart-count {
+      position: absolute;
+      top: -8px;
+      right: -12px;
+      background: var(--champagne);
+      color: white;
+      font-size: 0.7rem;
+      font-weight: 600;
+      padding: 2px 6px;
+      border-radius: 50%;
+      font-family: 'Inter', sans-serif;
+    }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(120deg, #faf5f0 0%, #f3ece4 100%);
+      padding: 5rem 2rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -30%;
+      right: -10%;
+      width: 60%;
+      height: 150%;
+      background: radial-gradient(circle, rgba(212,175,122,0.08) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero-content {
+      max-width: 650px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .hero h1 {
+      font-size: 3.8rem;
+      font-weight: 700;
+      line-height: 1.15;
+      margin-bottom: 1.2rem;
+    }
+
+    .hero p {
+      font-size: 1.1rem;
+      color: #5a5a5a;
+      margin-bottom: 2rem;
+    }
+
+    .btn-primary {
+      background: var(--soft-black);
+      color: white;
+      border: none;
+      padding: 1rem 2.5rem;
+      border-radius: 50px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: var(--transition);
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn-primary:hover {
+      background: var(--champagne);
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .btn-outline {
+      background: transparent;
+      border: 1.5px solid var(--soft-black);
+      padding: 0.9rem 2rem;
+      border-radius: 50px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .btn-outline:hover {
+      background: var(--soft-black);
+      color: white;
+    }
+
+    .btn-secondary {
+      background: var(--champagne);
+      color: var(--soft-black);
+      border: none;
+      padding: 0.8rem 1.8rem;
+      border-radius: 50px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    /* Section Titles */
+    .section-title {
+      font-size: 2.4rem;
+      margin: 3rem 0 1.5rem;
+      position: relative;
+      display: inline-block;
+    }
+
+    .section-title::after {
+      content: '';
+      position: absolute;
+      bottom: -8px;
+      left: 0;
+      width: 70px;
+      height: 3px;
+      background: var(--champagne);
+    }
+
+    /* Product Cards */
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+      gap: 2rem;
+      margin: 2rem 0;
+    }
+
+    .product-card {
+      background: white;
+      border-radius: 24px;
+      overflow: hidden;
+      transition: var(--transition);
+      cursor: pointer;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .product-card:hover {
+      transform: translateY(-8px);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .product-img-wrapper {
+      position: relative;
+      overflow: hidden;
+      aspect-ratio: 1 / 1.1;
+    }
+
+    .product-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s ease;
+    }
+
+    .product-card:hover .product-img {
+      transform: scale(1.05);
+    }
+
+    .wishlist-btn {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      background: white;
+      border-radius: 50%;
+      width: 36px;
+      height: 36px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .product-info {
+      padding: 1.2rem;
+    }
+
+    .product-title {
+      font-weight: 600;
+      font-size: 1rem;
+      margin-bottom: 0.3rem;
+    }
+
+    .product-category {
+      font-size: 0.7rem;
+      color: var(--taupe);
+      letter-spacing: 1px;
+    }
+
+    .price {
+      color: var(--champagne);
+      font-weight: 700;
+      font-size: 1.2rem;
+      margin: 0.5rem 0;
+    }
+
+    .add-to-cart {
+      background: var(--nude);
+      border: none;
+      padding: 0.7rem;
+      border-radius: 50px;
+      font-weight: 600;
+      width: 100%;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .add-to-cart:hover {
+      background: var(--champagne-light);
+    }
+
+    /* Cart Modal */
+    .cart-modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      right: 0;
+      width: 100%;
+      max-width: 500px;
+      height: 100%;
+      background: white;
+      box-shadow: -5px 0 30px rgba(0,0,0,0.1);
+      z-index: 2000;
+      flex-direction: column;
+    }
+
+    .cart-modal.open {
+      display: flex;
+    }
+
+    .cart-header {
+      padding: 1.5rem;
+      border-bottom: 1px solid #eee;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .cart-items {
+      flex: 1;
+      overflow-y: auto;
+      padding: 1rem;
+    }
+
+    .cart-item {
+      display: flex;
+      gap: 1rem;
+      padding: 1rem;
+      border-bottom: 1px solid #f0f0f0;
+    }
+
+    .cart-item-img {
+      width: 80px;
+      height: 80px;
+      object-fit: cover;
+      border-radius: 12px;
+    }
+
+    .cart-item-details {
+      flex: 1;
+    }
+
+    .cart-item-title {
+      font-weight: 600;
+    }
+
+    .cart-item-price {
+      color: var(--champagne);
+    }
+
+    .cart-item-quantity {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin-top: 0.5rem;
+    }
+
+    .quantity-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 1px solid #ddd;
+      background: white;
+      cursor: pointer;
+    }
+
+    .remove-item {
+      color: #ff6b6b;
+      cursor: pointer;
+      font-size: 0.8rem;
+    }
+
+    .cart-footer {
+      padding: 1.5rem;
+      border-top: 1px solid #eee;
+    }
+
+    .cart-total {
+      display: flex;
+      justify-content: space-between;
+      font-size: 1.2rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+    }
+
+    .cart-overlay {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.5);
+      z-index: 1999;
+    }
+
+    .cart-overlay.open {
+      display: block;
+    }
+
+    /* Categories */
+    .categories-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 1.5rem;
+      margin: 2rem 0;
+    }
+
+    .category-card {
+      text-align: center;
+      background: white;
+      padding: 1.5rem;
+      border-radius: 28px;
+      transition: var(--transition);
+      cursor: pointer;
+    }
+
+    .category-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-md);
+    }
+
+    /* Features */
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 2rem;
+      margin: 3rem 0;
+    }
+
+    .feature-card {
+      text-align: center;
+      padding: 2rem;
+      background: white;
+      border-radius: 28px;
+      transition: var(--transition);
+    }
+
+    .feature-icon {
+      font-size: 2.5rem;
+      color: var(--champagne);
+      margin-bottom: 1rem;
+    }
+
+    /* WhatsApp Float */
+    .whatsapp-float {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      background: #25D366;
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 32px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+      cursor: pointer;
+      z-index: 1000;
+      transition: var(--transition);
+    }
+
+    .whatsapp-float:hover {
+      transform: scale(1.1);
+    }
+
+    /* Product Modal */
+    .product-modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.85);
+      justify-content: center;
+      align-items: center;
+      z-index: 2100;
+    }
+
+    .product-modal-content {
+      background: white;
+      max-width: 700px;
+      width: 90%;
+      max-height: 85vh;
+      border-radius: 32px;
+      overflow-y: auto;
+      position: relative;
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 16px;
+      right: 20px;
+      font-size: 28px;
+      cursor: pointer;
+      z-index: 10;
+    }
+
+    /* Blog Cards */
+    .blog-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 2rem;
+      margin: 2rem 0;
+    }
+
+    .blog-card {
+      background: white;
+      border-radius: 24px;
+      overflow: hidden;
+      transition: var(--transition);
+    }
+
+    /* Footer */
+    footer {
+      background: #1a1a1a;
+      color: #d4d4d4;
+      padding: 3rem 2rem;
+      margin-top: 4rem;
+      border-radius: 32px 32px 0 0;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .nav-links {
+        display: none;
+      }
+      .hero h1 {
+        font-size: 2.4rem;
+      }
+      .container {
+        padding: 0 20px;
+      }
+      .section-title {
+        font-size: 1.8rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Navbar -->
+<nav class="navbar">
+  <div class="logo" onclick="loadPage('home')">SOLEYN</div>
+  <ul class="nav-links">
+    <li><a onclick="loadPage('home')">Home</a></li>
+    <li><a onclick="loadPage('shop')">Shop</a></li>
+    <li><a onclick="loadPage('about')">About</a></li>
+    <li><a onclick="loadPage('blog')">Beauty Hub</a></li>
+    <li><a onclick="loadPage('contact')">Contact</a></li>
+    <li><a onclick="loadPage('faq')">FAQ</a></li>
+  </ul>
+  <div class="nav-icons">
+    <i class="far fa-heart" id="wishlistIcon"></i>
+    <i class="far fa-user" onclick="alert('✨ Create an account for loyalty rewards & 15% off')"></i>
+    <div class="cart-badge" style="position: relative;">
+      <i class="fas fa-shopping-bag" id="cartIcon"></i>
+      <span class="cart-count" id="cartCount">0</span>
+    </div>
+  </div>
+</nav>
+
+<!-- WhatsApp Float -->
+<div class="whatsapp-float" id="whatsappBtn">
+  <i class="fab fa-whatsapp"></i>
+</div>
+
+<!-- Cart Overlay -->
+<div id="cartOverlay" class="cart-overlay"></div>
+
+<!-- Cart Sidebar -->
+<div id="cartModal" class="cart-modal">
+  <div class="cart-header">
+    <h2 class="serif">Your Cart (<span id="cartItemCount">0</span>)</h2>
+    <i class="fas fa-times" style="font-size: 24px; cursor: pointer;" id="closeCartBtn"></i>
+  </div>
+  <div class="cart-items" id="cartItemsList">
+    <div style="text-align: center; padding: 2rem; color: #999;">Your cart is empty</div>
+  </div>
+  <div class="cart-footer" id="cartFooter" style="display: none;">
+    <div class="cart-total">
+      <span>Subtotal:</span>
+      <span id="cartTotal">KSh 0</span>
+    </div>
+    <div style="margin-bottom: 1rem; font-size: 0.8rem; color: #666;">
+      <i class="fas fa-truck"></i> Same-day delivery Nairobi (free)
+    </div>
+    <div style="display: flex; gap: 1rem; flex-direction: column;">
+      <button class="btn-primary" onclick="checkoutWithMpesa()">Checkout with M-Pesa <i class="fas fa-mobile-alt"></i></button>
+      <button class="btn-outline" onclick="checkoutWithWhatsApp()">Order via WhatsApp <i class="fab fa-whatsapp"></i></button>
+    </div>
+    <p style="font-size: 0.75rem; text-align: center; margin-top: 1rem;">We accept M-Pesa, Flutterwave, Cards</p>
+  </div>
+</div>
+
+<!-- Main Content -->
+<main id="mainContent"></main>
+
+<footer>
+  <div class="container">
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px,1fr)); gap: 2rem;">
+      <div><h3 style="color: var(--champagne);">Soleyn Ventures</h3><p>Luxury beauty curated for the modern African woman.</p></div>
+      <div><h4>Quick Links</h4><p onclick="loadPage('shop')" style="cursor:pointer;">Shop</p><p onclick="loadPage('about')" style="cursor:pointer;">About</p><p onclick="loadPage('faq')" style="cursor:pointer;">FAQ</p></div>
+      <div><h4>Contact</h4><p><i class="fas fa-phone"></i> +254 700 123 456</p><p><i class="fab fa-whatsapp"></i> +254 712 345 678</p><p><i class="fas fa-envelope"></i> hello@soleyn.co.ke</p></div>
+      <div><h4>Payment</h4><p><i class="fas fa-mobile-alt"></i> M-Pesa | Flutterwave</p><p><i class="fas fa-shield-alt"></i> 100% Authentic</p><p>Same-day Nairobi Delivery</p></div>
+    </div>
+    <div style="text-align: center; margin-top: 2rem; padding-top: 1rem; border-top: 1px solid #333;">© 2024 Soleyn Ventures - African Luxury Beauty</div>
+  </div>
+</footer>
+
+<!-- Product Modal -->
+<div id="productModal" class="product-modal">
+  <div class="product-modal-content">
+    <span class="modal-close">&times;</span>
+    <div id="modalBody"></div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script>
+  AOS.init({ duration: 800, once: true });
+
+  // Product Database
+  const products = [
+    { id: 1, name: "Radiance Revival Serum", price: 3850, category: "Skincare", brand: "Soleyn", skinType: "All", concern: "Dullness", bestseller: true, image: "https://images.unsplash.com/photo-1571877227200-a0d98ea607e9?w=400", description: "Brightening vitamin C serum for radiant skin.", ingredients: "Vitamin C, Hyaluronic Acid, Ferulic Acid", usage: "Apply 3-4 drops AM/PM", benefits: "Brightens, reduces dark spots" },
+    { id: 2, name: "Satin Luxe Lipstick - Nairobi Rose", price: 1950, category: "Makeup", brand: "Soleyn", shade: "Rose", bestseller: true, image: "https://images.unsplash.com/photo-1586495777744-4413f21062fa?w=400", description: "Long-wearing matte lipstick.", ingredients: "Vitamin E, Shea Butter", usage: "Apply directly", benefits: "Hydrating, intense color" },
+    { id: 3, name: "Marula & Coconut Hair Elixir", price: 2450, category: "Haircare", brand: "Soleyn", hairType: "Curly/Dry", concern: "Damage", new: true, image: "https://images.unsplash.com/photo-1522337660859-02fbefca4702?w=400", description: "Restorative oil for damaged hair.", ingredients: "Marula Oil, Coconut Oil", usage: "Apply to damp hair", benefits: "Repairs split ends" },
+    { id: 4, name: "Glass Skin Hydrating Toner", price: 1650, category: "Skincare", brand: "Soleyn", skinType: "Oily/Combination", bestseller: true, image: "https://images.unsplash.com/photo-1556228578-8c89e6adf883?w=400", description: "pH-balancing toner.", ingredients: "Niacinamide, Green Tea", usage: "Apply after cleansing", benefits: "Minimizes pores" },
+    { id: 5, name: "Golden Hour Highlighter", price: 3100, category: "Makeup", brand: "Soleyn", shade: "Champagne", new: true, image: "https://images.unsplash.com/photo-1596462502278-27bfdc6c184f?w=400", description: "Buildable powder highlighter.", ingredients: "Mica, Jojoba Oil", usage: "Apply to cheekbones", benefits: "Dewy finish" },
+    { id: 6, name: "Recovery Night Cream", price: 4250, category: "Skincare", brand: "Soleyn", skinType: "Dry/Mature", concern: "Aging", bestseller: true, image: "https://images.unsplash.com/photo-1612817286678-01db8b7c07c4?w=400", description: "Intensive overnight repair.", ingredients: "Retinol, Peptides", usage: "Apply before bed", benefits: "Reduces fine lines" }
+  ];
+
+  // Cart State
+  let cart = [];
+
+  // Load cart from localStorage
+  function loadCart() {
+    const saved = localStorage.getItem('soleyn_cart');
+    if (saved) {
+      cart = JSON.parse(saved);
+    }
+    updateCartUI();
+  }
+
+  // Save cart to localStorage
+  function saveCart() {
+    localStorage.setItem('soleyn_cart', JSON.stringify(cart));
+    updateCartUI();
+  }
+
+  // Update cart UI (badge, sidebar)
+  function updateCartUI() {
+    const itemCount = cart.reduce((sum, item) => sum + item.quantity, 0);
+    const cartCountElem = document.getElementById('cartCount');
+    if (cartCountElem) cartCountElem.textContent = itemCount;
+    
+    const cartItemCountSpan = document.getElementById('cartItemCount');
+    if (cartItemCountSpan) cartItemCountSpan.textContent = itemCount;
+    
+    const cartItemsContainer = document.getElementById('cartItemsList');
+    const cartFooter = document.getElementById('cartFooter');
+    const total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+    
+    if (cart.length === 0) {
+      if (cartItemsContainer) cartItemsContainer.innerHTML = '<div style="text-align: center; padding: 2rem; color: #999;">Your cart is empty<br><i class="fas fa-shopping-bag" style="font-size: 3rem; margin-top: 1rem; opacity: 0.3;"></i></div>';
+      if (cartFooter) cartFooter.style.display = 'none';
+    } else {
+      if (cartItemsContainer) {
+        cartItemsContainer.innerHTML = cart.map(item => `
+          <div class="cart-item">
+            <img src="${item.image}" class="cart-item-img" alt="${item.name}">
+            <div class="cart-item-details">
+              <div class="cart-item-title">${item.name}</div>
+              <div class="cart-item-price">KSh ${item.price.toLocaleString()}</div>
+              <div class="cart-item-quantity">
+                <button class="quantity-btn" onclick="updateQuantity(${item.id}, -1)">-</button>
+                <span>${item.quantity}</span>
+                <button class="quantity-btn" onclick="updateQuantity(${item.id}, 1)">+</button>
+                <span class="remove-item" onclick="removeFromCart(${item.id})">Remove</span>
+              </div>
+            </div>
+          </div>
+        `).join('');
+      }
+      if (cartFooter) {
+        cartFooter.style.display = 'block';
+        document.getElementById('cartTotal').textContent = `KSh ${total.toLocaleString()}`;
+      }
+    }
+  }
+
+  // Add to cart
+  function addToCart(productId) {
+    const product = products.find(p => p.id === productId);
+    const existingItem = cart.find(item => item.id === productId);
+    
+    if (existingItem) {
+      existingItem.quantity++;
+    } else {
+      cart.push({
+        id: product.id,
+        name: product.name,
+        price: product.price,
+        image: product.image,
+        quantity: 1
+      });
+    }
+    saveCart();
+    showNotification(`✨ ${product.name} added to cart`);
+    openCartModal();
+  }
+
+  function updateQuantity(productId, delta) {
+    const item = cart.find(item => item.id === productId);
+    if (item) {
+      item.quantity += delta;
+      if (item.quantity <= 0) {
+        cart = cart.filter(i => i.id !== productId);
+      }
+      saveCart();
+      updateCartUI();
+    }
+  }
+
+  function removeFromCart(productId) {
+    cart = cart.filter(item => item.id !== productId);
+    saveCart();
+    updateCartUI();
+  }
+
+  function showNotification(message) {
+    const notification = document.createElement('div');
+    notification.style.cssText = 'position:fixed; bottom:100px; right:20px; background:var(--soft-black); color:white; padding:12px 24px; border-radius:50px; z-index:3000; animation:fadeInOut 2s ease';
+    notification.textContent = message;
+    document.body.appendChild(notification);
+    setTimeout(() => notification.remove(), 2000);
+  }
+
+  // Cart Modal Controls
+  function openCartModal() {
+    document.getElementById('cartModal').classList.add('open');
+    document.getElementById('cartOverlay').classList.add('open');
+    updateCartUI();
+  }
+
+  function closeCartModal() {
+    document.getElementById('cartModal').classList.remove('open');
+    document.getElementById('cartOverlay').classList.remove('open');
+  }
+
+  function checkoutWithMpesa() {
+    const total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+    if (cart.length === 0) {
+      alert('Your cart is empty');
+      return;
+    }
+    alert(`💚 M-Pesa Express: Enter PIN on your phone to pay KSh ${total.toLocaleString()}\n\nSTK Push sent to your registered M-Pesa number.`);
+    closeCartModal();
+    cart = [];
+    saveCart();
+    alert('✓ Order placed successfully! You will receive SMS confirmation.');
+  }
+
+  function checkoutWithWhatsApp() {
+    if (cart.length === 0) {
+      alert('Your cart is empty');
+      return;
+    }
+    const orderText = cart.map(item => `${item.name} x${item.quantity} - KSh ${(item.price * item.quantity).toLocaleString()}`).join('%0A');
+    const total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+    const message = `Hello Soleyn! I'd like to order:%0A${orderText}%0A%0ATotal: KSh ${total.toLocaleString()}%0APayment: M-Pesa / Cash on delivery`;
+    window.open(`https://wa.me/254712345678?text=${message}`, '_blank');
+  }
+
+  // Page Renderers
+  function renderHomepage() {
+    return `
+      <section class="hero">
+        <div class="container hero-content" data-aos="fade-up">
+          <h1>Redefining Beauty & Self-Care</h1>
+          <p>Luxury beauty for the modern African woman. Authentic, premium, and delivered with elegance.</p>
+          <button class="btn-primary" onclick="loadPage('shop')">Shop Now <i class="fas fa-arrow-right"></i></button>
+          <button class="btn-outline" style="margin-left: 1rem;" onclick="startSkinQuiz()">Take Skin Quiz <i class="fas fa-spa"></i></button>
+        </div>
+      </section>
+
+      <div class="container">
+        <h2 class="section-title" data-aos="fade-right">Shop by Category</h2>
+        <div class="categories-grid">
+          <div class="category-card" onclick="filterByCategory('Skincare')"><i class="fas fa-leaf" style="font-size:2rem; color:var(--champagne);"></i><h3>Skincare</h3></div>
+          <div class="category-card" onclick="filterByCategory('Makeup')"><i class="fas fa-palette" style="font-size:2rem;"></i><h3>Makeup</h3></div>
+          <div class="category-card" onclick="filterByCategory('Haircare')"><i class="fas fa-cut" style="font-size:2rem;"></i><h3>Haircare</h3></div>
+          <div class="category-card" onclick="alert('Fragrance collection coming soon')"><i class="fas fa-spa" style="font-size:2rem;"></i><h3>Fragrance</h3></div>
+        </div>
+
+        <h2 class="section-title" data-aos="fade-right">✨ Best Sellers</h2>
+        <div class="product-grid" id="homeBestsellers"></div>
+
+        <div class="features-grid">
+          <div class="feature-card" data-aos="zoom-in"><div class="feature-icon"><i class="fas fa-shield-alt"></i></div><h3>100% Authentic</h3><p>Guaranteed genuine products</p></div>
+          <div class="feature-card" data-aos="zoom-in" data-aos-delay="100"><div class="feature-icon"><i class="fas fa-truck-fast"></i></div><h3>Same-Day Delivery</h3><p>Free in Nairobi CBD</p></div>
+          <div class="feature-card" data-aos="zoom-in" data-aos-delay="200"><div class="feature-icon"><i class="fas fa-mobile-alt"></i></div><h3>M-Pesa Express</h3><p>Seamless mobile payments</p></div>
+          <div class="feature-card" data-aos="zoom-in" data-aos-delay="300"><div class="feature-icon"><i class="fas fa-gem"></i></div><h3>Loyalty Rewards</h3><p>Earn points on every purchase</p></div>
+        </div>
+
+        <div class="swiper testimonialSwiper" style="margin: 2rem 0;">
+          <div class="swiper-wrapper">
+            <div class="swiper-slide"><div style="background:white; padding:2rem; border-radius:28px; text-align:center;"><i class="fas fa-star" style="color:gold;"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><p>"Finally a brand that understands Kenyan skin. The products are divine!" - <strong>Wanjiku, Nairobi</strong></p></div></div>
+            <div class="swiper-slide"><div style="background:white; padding:2rem; border-radius:28px; text-align:center;"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><p>"Luxury packaging, fast M-Pesa checkout. 10/10!" - <strong>Makena, Mombasa</strong></p></div></div>
+          </div>
+          <div class="swiper-pagination"></div>
+        </div>
+
+        <div style="background: var(--champagne-light); border-radius: 28px; padding: 2rem; text-align: center; margin: 2rem 0;">
+          <h3>Get 15% off your first order</h3>
+          <div style="display: flex; gap: 1rem; justify-content: center; margin-top: 1rem; flex-wrap: wrap;">
+            <input type="email" id="newsEmail" placeholder="Your email address" style="padding: 0.8rem; border-radius: 50px; border: none; width: 280px;">
+            <button class="btn-primary" onclick="subscribeNewsletter()">Subscribe</button>
+          </div>
+        </div>
+      </div>
+    `;
+  }
+
+  function renderShopPage() {
+    return `
+      <div class="container">
+        <h2 class="section-title">Our Collection</h2>
+        <div class="filter-bar" style="display:flex; gap:1rem; flex-wrap:wrap; margin-bottom:2rem;">
+          <button class="filter-chip" style="padding:0.6rem 1.5rem; border-radius:50px; background:white; border:1px solid #ddd; cursor:pointer;" onclick="filterShopProducts('all')">All</button>
+          <button class="filter-chip" style="padding:0.6rem 1.5rem; border-radius:50px; background:white; border:1px solid #ddd; cursor:pointer;" onclick="filterShopProducts('Skincare')">Skincare</button>
+          <button class="filter-chip" style="padding:0.6rem 1.5rem; border-radius:50px; background:white; border:1px solid #ddd; cursor:pointer;" onclick="filterShopProducts('Makeup')">Makeup</button>
+          <button class="filter-chip" style="padding:0.6rem 1.5rem; border-radius:50px; background:white; border:1px solid #ddd; cursor:pointer;" onclick="filterShopProducts('Haircare')">Haircare</button>
+        </div>
+        <input type="text" id="shopSearch" placeholder="Search products..." style="width:100%; padding:14px 20px; border-radius:50px; border:1px solid #e0d6ce; margin-bottom:1.5rem;">
+        <div class="product-grid" id="shopProductsGrid"></div>
+      </div>
+    `;
+  }
+
+  function renderAboutPage() {
+    return `<div class="container" style="padding:3rem 0;"><h1 class="serif" style="font-size:3rem;">Our Story</h1><div style="display:grid; grid-template-columns:1fr 1fr; gap:3rem; margin-top:2rem;"><div><img src="https://images.unsplash.com/photo-1524250502761-1ac6f2e30d43?w=600" style="border-radius:32px; width:100%;"></div><div><h2>Modern African Elegance</h2><p>Soleyn Ventures was founded to bring world-class luxury beauty to Kenya. We curate authentic, premium products that celebrate every skin tone and hair texture. Our mission is to empower through confidence and self-care.</p><p style="margin-top:1rem;">We partner with ethical brands and ensure every product meets our standards of excellence.</p></div></div></div>`;
+  }
+
+  function renderBlogPage() {
+    return `<div class="container"><h2 class="section-title">Beauty Education Hub</h2><div class="blog-grid"><div class="blog-card"><img src="https://images.unsplash.com/photo-1556228453-efd6c1ff04f6?w=400" style="width:100%;"><div class="product-info"><h3>Skincare for Kenyan Climate</h3><p>Adapt your routine to tropical weather.</p><button class="add-to-cart">Read More</button></div></div><div class="blog-card"><img src="https://images.unsplash.com/photo-1595476108010-b4d1f102b1b1?w=400" style="width:100%;"><div class="product-info"><h3>Frizz-Free Hair Tips</h3><p>Protect your curls from humidity.</p><button class="add-to-cart">Read More</button></div></div></div></div>`;
+  }
+
+  function renderContactPage() {
+    return `<div class="container" style="padding:2rem 0;"><h2 class="section-title">Get in Touch</h2><div style="display:grid; grid-template-columns:1fr 1fr; gap:2rem;"><div><iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3988.817!2d36.8219!3d-1.2864!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x182f10d3b9a7a0a7%3A0x3c9a1b8c6d0e5f4!2sNairobi!5e0!3m2!1sen!2ske!4v1699999999999!5m2!1sen!2ske" width="100%" height="300" style="border:0; border-radius:24px;"></iframe></div><div><form id="contactForm" onsubmit="event.preventDefault(); alert('Message sent! We will reply via WhatsApp.');"><input type="text" placeholder="Name" style="width:100%; margin-bottom:1rem; padding:12px; border-radius:50px; border:1px solid #ddd;"><input type="email" placeholder="Email" style="width:100%; margin-bottom:1rem; padding:12px; border-radius:50px;"><textarea rows="4" placeholder="Your message" style="width:100%; margin-bottom:1rem; padding:12px; border-radius:24px;"></textarea><button class="btn-primary" type="submit">Send via WhatsApp</button></form></div></div></div>`;
+  }
+
+  function renderFAQPage() {
+    return `<div class="container" style="padding:3rem 0;"><h2 class="section-title">Frequently Asked Questions</h2><div style="margin-top:2rem;"><h3>❓ How does M-Pesa payment work?</h3><p>Select M-Pesa at checkout, enter your number, and receive an STK push. Pay directly from your phone.</p><h3>❓ Do you deliver same-day in Nairobi?</h3><p>Yes! Orders before 1pm are delivered same-day within Nairobi CBD and select estates.</p><h3>❓ Are products authentic?</h3><p>100% authenticity guarantee. We source directly from authorized distributors.</p><h3>❓ Returns policy?</h3><p>14-day return policy for unopened products. Contact our WhatsApp support.</p></div></div>`;
+  }
+
+  function renderProductGrid(productsArray, containerId) {
+    const container = document.getElementById(containerId);
+    if (!container) return;
+    container.innerHTML = productsArray.map(p => `
+      <div class="product-card" onclick="showProductModal(${p.id})">
+        <div class="product-img-wrapper">
+          <img class="product-img" src="${p.image}" alt="${p.name}">
+          <div class="wishlist-btn" onclick="event.stopPropagation(); toggleWishlist(${p.id})"><i class="far fa-heart"></i></div>
+        </div>
+        <div class="product-info">
+          <div class="product-category">${p.category}</div>
+          <div class="product-title">${p.name}</div>
+          <div class="price">KSh ${p.price.toLocaleString()}</div>
+          <button class="add-to-cart" onclick="event.stopPropagation(); addToCart(${p.id})">Add to Cart</button>
+        </div>
+      </div>
+    `).join('');
+  }
+
+  let currentFilter = 'all';
+  function filterShopProducts(category) {
+    currentFilter = category;
+    let filtered = category === 'all' ? products : products.filter(p => p.category === category);
+    const searchTerm = document.getElementById('shopSearch')?.value.toLowerCase();
+    if (searchTerm) filtered = filtered.filter(p => p.name.toLowerCase().includes(searchTerm));
+    renderProductGrid(filtered, 'shopProductsGrid');
+  }
+
+  function attachShopEvents() {
+    const searchInput = document.getElementById('shopSearch');
+    if (searchInput) {
+      searchInput.addEventListener('input', () => filterShopProducts(currentFilter));
+    }
+  }
+
+  // Global functions
+  window.loadPage = (page) => {
+    let html = '';
+    if (page === 'home') html = renderHomepage();
+    else if (page === 'shop') html = renderShopPage();
+    else if (page === 'about') html = renderAboutPage();
+    else if (page === 'blog') html = renderBlogPage();
+    else if (page === 'contact') html = renderContactPage();
+    else if (page === 'faq') html = renderFAQPage();
+    document.getElementById('mainContent').innerHTML = html;
+    
+    if (page === 'home') {
+      renderProductGrid(products.filter(p => p.bestseller), 'homeBestsellers');
+      new Swiper('.testimonialSwiper', { loop: true, autoplay: { delay: 4000 }, pagination: { el: '.swiper-pagination', clickable: true } });
+    }
+    if (page === 'shop') {
+      renderProductGrid(products, 'shopProductsGrid');
+      attachShopEvents();
+    }
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  window.showProductModal = (id) => {
+    const product = products.find(p => p.id === id);
+    const modal = document.getElementById('productModal');
+    const modalBody = document.getElementById('modalBody');
+    modalBody.innerHTML = `<div style="padding:1.5rem;"><img src="${product.image}" style="width:100%; border-radius:24px;"><h2>${product.name}</h2><p class="price">KSh ${product.price.toLocaleString()}</p><p>${product.description}</p><p><strong>Ingredients:</strong> ${product.ingredients}</p><p><strong>How to use:</strong> ${product.usage}</p><div style="display:flex; gap:1rem; margin:1rem 0;"><button class="btn-primary" onclick="addToCart(${product.id}); document.getElementById('productModal').style.display='none';">Add to Cart</button><button class="btn-outline" onclick="window.open('https://wa.me/254712345678?text=I want to order ${product.name}','_blank')">Buy via WhatsApp</button></div><div><i class="fas fa-shield-alt"></i> Authenticity Guarantee | Same-day Nairobi delivery</div></div>`;
+    modal.style.display = 'flex';
+    document.querySelector('.product-modal .modal-close').onclick = () => modal.style.display = 'none';
+    window.onclick = (e) => { if (e.target === modal) modal.style.display = 'none'; };
+  };
+
+  window.toggleWishlist = (id) => { alert('❤️ Added to your wishlist'); };
+  window.startSkinQuiz = () => { alert('✨ AI Skin Quiz: Based on your answers, we recommend Radiance Serum + Hydrating Toner!'); };
+  window.subscribeNewsletter = () => { const email = document.getElementById('newsEmail')?.value; if(email) alert(`15% discount code: SOLEYN15 sent to ${email}`); else alert('Enter email'); };
+  window.filterByCategory = (cat) => { loadPage('shop'); setTimeout(() => filterShopProducts(cat), 100); };
+
+  // Event Listeners
+  document.getElementById('whatsappBtn').addEventListener('click', () => window.open('https://wa.me/254712345678?text=Hi Soleyn, I need beauty assistance', '_blank'));
+  document.getElementById('cartIcon').addEventListener('click', openCartModal);
+  document.getElementById('closeCartBtn').addEventListener('click', closeCartModal);
+  document.getElementById('cartOverlay').addEventListener('click', closeCartModal);
+  document.getElementById('wishlistIcon').addEventListener('click', () => alert('Wishlist - save your favorites!'));
+
+  // Initialize
+  loadCart();
+  loadPage('home');
+
+  // Add animation keyframes
+  const style = document.createElement('style');
+  style.textContent = `@keyframes fadeInOut { 0% { opacity: 0; transform: translateY(20px); } 15% { opacity: 1; transform: translateY(0); } 85% { opacity: 1; } 100% { opacity: 0; transform: translateY(-20px); } }`;
+  document.head.appendChild(style);
+</script>
+</body>
+</html>
